@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Educa Kids — Vídeos educativos e atividades que ajudam crianças a aprender brincando. Alfabetização infantil divertida.">
+<title>Educa Kids — Seu Filho Aprende a Ler de Forma Divertida!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARS ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --b:#1966D2;--b2:#0A4FA8;--bl:#5BA3F5;
+  --y:#FFD600;--yd:#F59E0B;
+  --pk:#F0509A;--gr:#22C55E;--gd:#16A34A;
+  --r:#EF4444;--or:#F97316;
+  --dk:#0F172A;--dm:#1E293B;--mid:#475569;--lt:#94A3B8;
+  --bg:#F0F7FF;--wh:#FFFFFF;
+  --fh:'Baloo 2',cursive;--fb:'Nunito',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--dk);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:var(--fh)}
+a{text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== UTILITIES ===== */
+.ctr{text-align:center}
+.sec{max-width:1100px;margin:0 auto;padding:0 20px}
+.tag{display:inline-block;padding:5px 16px;border-radius:99px;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:12px}
+.tag-b{background:#DBEAFE;color:var(--b2)}
+.tag-r{background:#FEE2E2;color:#B91C1C}
+.tag-g{background:#DCFCE7;color:var(--gd)}
+.tag-y{background:#FEF9C3;color:#92400E}
+.tag-p{background:#FCE7F3;color:#9D174D}
+.sec-h{font-size:clamp(1.75rem,3.8vw,2.6rem);font-weight:900;line-height:1.2;margin-bottom:12px}
+.sec-p{font-size:1rem;color:var(--mid);line-height:1.72;font-weight:600;max-width:580px}
+section{padding:72px 20px}
+
+/* ===== ANIMATIONS ===== */
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.65}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes popIn{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.rev{opacity:0;transform:translateY(32px);transition:opacity .65s ease,transform .65s ease}
+.rev.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+/* ===== PROMO BAR ===== */
+.promo{
+  background:linear-gradient(90deg,#B91C1C,#EF4444,#F97316,#EF4444,#B91C1C);
+  background-size:300% 100%;animation:shimmer 5s linear infinite;
+  color:#fff;text-align:center;padding:10px 20px;font-size:.82rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap
+}
+.promo-pill{background:rgba(255,255,255,.2);border-radius:99px;padding:3px 12px;font-size:.76rem}
+
+/* ===== NAV ===== */
+.nav{
+  background:rgba(255,255,255,.96);backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 rgba(0,0,0,.06),0 4px 20px rgba(25,102,210,.08);
+  position:sticky;top:0;z-index:90;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;
+}
+.logo{font-family:var(--fh);font-size:1.7rem;font-weight:900;display:flex;align-items:center;gap:6px}
+.logo-ek{background:linear-gradient(135deg,var(--b),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-dot{width:8px;height:8px;background:var(--y);border-radius:50%;flex-shrink:0;margin-top:6px}
+.nav-btn{
+  background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;
+  border-radius:99px;padding:9px 20px;font-weight:800;font-size:.8rem;
+  box-shadow:0 4px 14px rgba(25,102,210,.38);transition:.2s;
+  white-space:nowrap
+}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(25,102,210,.48)}
+
+/* ===== HERO ===== */
+.hero{
+  background:linear-gradient(150deg,#0A3D8F 0%,#1966D2 42%,#3D8FE8 75%,#A8D4F8 100%);
+  min-height:92vh;display:flex;align-items:center;justify-content:center;
+  padding:64px 20px 80px;position:relative;overflow:hidden
+}
+/* subtle dot pattern */
+.hero::before{
+  content:'';position:absolute;inset:0;opacity:.04;
+  background-image:radial-gradient(#fff 1px,transparent 1px);
+  background-size:28px 28px
+}
+.hblob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.18;animation:float 7s ease-in-out infinite}
+.hb1{width:420px;height:420px;background:#FFD600;top:-140px;right:-120px;animation-delay:0s}
+.hb2{width:280px;height:280px;background:#F0509A;bottom:-80px;left:-80px;animation-delay:2.5s}
+.hb3{width:180px;height:180px;background:#22C55E;top:30%;right:6%;animation-delay:1.2s}
+
+.hero-inner{max-width:1100px;width:100%;display:flex;gap:48px;align-items:center;position:relative;z-index:2}
+.htxt{flex:1;color:#fff}
+.hbadge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+  backdrop-filter:blur(6px);border-radius:99px;padding:7px 16px;
+  font-size:.8rem;font-weight:700;color:#fff;margin-bottom:16px;
+  animation:slideUp .5s ease both
+}
+.hbadge-dot{width:8px;height:8px;background:var(--gr);border-radius:50%;animation:pulse 1.6s infinite}
+.h1{
+  font-size:clamp(2rem,4.8vw,3.6rem);font-weight:900;line-height:1.13;
+  text-shadow:0 3px 18px rgba(0,0,0,.2);margin-bottom:16px;
+  animation:slideUp .6s ease .08s both
+}
+.h1 .yw{background:linear-gradient(135deg,var(--y),#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hsub{font-size:1.08rem;opacity:.9;line-height:1.7;margin-bottom:20px;font-weight:600;animation:slideUp .6s ease .14s both}
+
+/* hero price pill */
+.hprice{
+  display:inline-flex;align-items:center;gap:14px;
+  background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.22);
+  border-radius:16px;padding:13px 20px;margin-bottom:22px;
+  animation:slideUp .6s ease .2s both
+}
+.hp-old{font-size:.8rem;text-decoration:line-through;opacity:.5;font-weight:700}
+.hp-new{font-family:var(--fh);font-size:1.75rem;font-weight:900;color:var(--y);line-height:1}
+.hp-badge{background:var(--r);color:#fff;border-radius:99px;padding:4px 11px;font-size:.7rem;font-weight:800;letter-spacing:.4px}
+.hp-sep{opacity:.3;font-size:1.2rem}
+
+.hcta{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--y),var(--yd));
+  color:#1A0F00;font-weight:900;font-size:1.05rem;
+  padding:17px 38px;border-radius:99px;letter-spacing:.4px;text-transform:uppercase;
+  box-shadow:0 8px 28px rgba(255,214,0,.45);transition:.25s;
+  animation:slideUp .6s ease .26s both
+}
+.hcta:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 12px 38px rgba(255,214,0,.6)}
+.harrow{margin-left:7px;display:inline-block;transition:.2s}
+.hcta:hover .harrow{transform:translateX(5px)}
+.htrust{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;animation:slideUp .6s ease .32s both}
+.hti{display:flex;align-items:center;gap:5px;color:rgba(255,255,255,.88);font-size:.79rem;font-weight:700}
+
+/* hero character card */
+.hvis{flex:0 0 360px;position:relative}
+.char-card{
+  background:#fff;border-radius:32px;padding:28px 22px;text-align:center;
+  box-shadow:0 28px 64px rgba(0,0,0,.22);
+  animation:float 4.5s ease-in-out infinite
+}
+.char-em{font-size:7rem;line-height:1;display:block}
+.char-nm{font-family:var(--fh);font-size:1.3rem;font-weight:900;color:var(--b);margin-top:8px}
+.char-rl{font-size:.78rem;color:#aaa;font-weight:600;margin-top:3px}
+.fbadge{
+  position:absolute;background:#fff;border-radius:18px;padding:9px 14px;
+  box-shadow:0 6px 22px rgba(0,0,0,.14);font-weight:800;font-size:.78rem;
+  display:flex;align-items:center;gap:6px;white-space:nowrap
+}
+.fb1{top:-16px;right:-10px;color:var(--b);animation:float 3.2s ease-in-out infinite}
+.fb2{bottom:22px;left:-22px;color:var(--gd);animation:float 3.8s ease-in-out 1s infinite}
+.fb3{top:44%;right:-24px;color:#BE185D;animation:float 4.2s ease-in-out .5s infinite}
+
+/* ===== STATS BAR ===== */
+.statsbar{background:#fff;box-shadow:0 4px 28px rgba(25,102,210,.08);padding:22px 20px}
+.stats-inner{max-width:920px;margin:0 auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.si{text-align:center;padding:0 22px}
+.sn{font-family:var(--fh);font-size:1.9rem;font-weight:900;background:linear-gradient(135deg,var(--b),var(--pk));-webkit-background-clip:text;-webkit-text-fill-color:transparent;display:block;line-height:1}
+.sl{font-size:.69rem;color:var(--lt);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-top:3px}
+.sdiv{width:1px;background:#EEF2FF;align-self:stretch}
+
+/* ===== URGENCY BAND ===== */
+.urgband{
+  background:linear-gradient(90deg,#991B1B,#EF4444);
+  color:#fff;padding:13px 20px;
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+  font-size:.86rem;font-weight:800
+}
+.upill{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 13px;font-size:.74rem}
+
+/* ===== DOR SECTION ===== */
+.dor-sec{background:#0F172A}
+.dor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px;margin-top:44px}
+.dor-card{
+  /* STRONG contrast: light text on very dark card, no blur issues */
+  background:#1E293B;border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;padding:26px;transition:.3s
+}
+.dor-card:hover{background:#253347;transform:translateY(-4px);border-color:rgba(255,255,255,.14)}
+.dor-ic{font-size:2.3rem;margin-bottom:10px;display:block}
+.dor-card h3{font-size:1.02rem;font-weight:800;margin-bottom:7px;color:#FFD600}
+/* text is bright white — maximum legibility */
+.dor-card p{font-size:.87rem;color:#CBD5E1;line-height:1.65;font-weight:600}
+.dor-quote{
+  margin-top:48px;
+  background:#1E293B;border:1px solid rgba(248,113,113,.25);
+  border-left:4px solid #EF4444;
+  border-radius:16px;padding:28px 32px;text-align:center
+}
+/* white text on dark — perfectly readable */
+.dor-quote p{font-size:1.18rem;font-weight:800;color:#F8FAFC;line-height:1.55}
+.dor-quote p em{color:#FFD600;font-style:normal}
+.dor-quote p span{color:#94A3B8;font-size:.9rem;display:block;margin-top:10px;font-weight:600}
+
+/* ===== SOLUTION ===== */
+.sol-sec{background:var(--bg)}
+.sol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:18px;margin-top:42px}
+.sol-card{
+  background:#fff;border-radius:22px;padding:26px 18px;text-align:center;
+  box-shadow:0 2px 16px rgba(25,102,210,.07);transition:.3s;
+  position:relative;overflow:hidden
+}
+.sol-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--b),var(--pk))}
+.sol-card:hover{transform:translateY(-8px);box-shadow:0 12px 36px rgba(25,102,210,.15)}
+.sol-ic{font-size:3rem;margin-bottom:10px;display:block}
+.sol-card h3{font-size:.96rem;font-weight:800;color:var(--dk);margin-bottom:6px}
+.sol-card p{font-size:.77rem;color:var(--lt);line-height:1.5;font-weight:600}
+
+/* ===== MATERIALS ===== */
+.mat-sec{background:linear-gradient(155deg,#0A3D8F,#1966D2)}
+.mat-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.mat-books{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.book-mock{
+  background:linear-gradient(145deg,#FFD600,#F59E0B);
+  border-radius:10px;padding:12px 8px;text-align:center;
+  box-shadow:4px 6px 18px rgba(0,0,0,.3);
+  transition:.25s;cursor:default;position:relative;overflow:hidden
+}
+.book-mock::before{content:'';position:absolute;top:0;left:0;width:6px;height:100%;background:rgba(0,0,0,.15)}
+.book-mock:nth-child(2n){background:linear-gradient(145deg,#5BA3F5,#1966D2)}
+.book-mock:nth-child(3n){background:linear-gradient(145deg,#34D399,#059669)}
+.book-mock:nth-child(4n){background:linear-gradient(145deg,#F472B6,#DB2777)}
+.book-mock:hover{transform:translateY(-4px) rotate(-1deg)}
+.bm-ic{font-size:1.8rem;display:block;margin-bottom:4px}
+.bm-txt{font-size:.6rem;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);line-height:1.3}
+.mat-info{color:#fff}
+.mat-info h3{font-family:var(--fh);font-size:1.7rem;font-weight:900;margin-bottom:18px;line-height:1.2}
+.mat-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.mat-list li{display:flex;align-items:flex-start;gap:10px;font-size:.9rem;font-weight:600;color:rgba(255,255,255,.88);line-height:1.5}
+.mat-list li::before{content:'✓';background:var(--gr);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:900;flex-shrink:0;margin-top:1px}
+
+/* bonus cards */
+.bonus-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.bonus-card{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  border-radius:16px;padding:18px;position:relative;overflow:hidden
+}
+.bonus-card::before{content:'🎁 BÔNUS';position:absolute;top:10px;right:10px;background:var(--y);color:#1A0F00;font-size:.58rem;font-weight:900;padding:2px 8px;border-radius:99px;letter-spacing:.6px}
+.bc-num{font-family:var(--fh);font-size:1.1rem;font-weight:900;color:var(--y);margin-bottom:6px}
+.bc-title{font-size:.88rem;font-weight:800;color:#fff;margin-bottom:4px;line-height:1.3}
+.bc-sub{font-size:.75rem;color:rgba(255,255,255,.68);font-weight:600}
+
+/* ===== BENEFITS ===== */
+.ben-sec{background:linear-gradient(135deg,#F8FAFF,#EEF5FF)}
+.ben-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px;margin-top:42px}
+.ben-card{
+  background:#fff;border-radius:20px;padding:24px;
+  display:flex;gap:15px;align-items:flex-start;
+  box-shadow:0 2px 16px rgba(25,102,210,.06);transition:.3s
+}
+.ben-card:hover{transform:translateY(-4px);box-shadow:0 10px 32px rgba(25,102,210,.13)}
+.ben-ic{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;flex-shrink:0}
+.bib{background:linear-gradient(135deg,#DBEAFE,#BFDBFE)}
+.biy{background:linear-gradient(135deg,#FEF9C3,#FDE68A)}
+.bip{background:linear-gradient(135deg,#FCE7F3,#FBCFE8)}
+.big{background:linear-gradient(135deg,#DCFCE7,#BBF7D0)}
+.biu{background:linear-gradient(135deg,#EDE9FE,#DDD6FE)}
+.bio{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
+.bt h3{font-size:.94rem;font-weight:800;color:var(--dk);margin-bottom:5px}
+.bt p{font-size:.8rem;color:var(--mid);line-height:1.6;font-weight:600}
+
+/* ===== PROOF ===== */
+.proof-sec{background:#fff}
+.pstats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:36px 0 48px}
+.psc{
+  border-radius:20px;padding:20px 28px;text-align:center;min-width:148px;
+  box-shadow:0 6px 22px rgba(0,0,0,.12);transition:.3s
+}
+.psc:hover{transform:translateY(-4px)}
+.psc.bl{background:linear-gradient(135deg,var(--b),var(--b2))}
+.psc.pk{background:linear-gradient(135deg,var(--pk),#BE185D)}
+.psc.gr{background:linear-gradient(135deg,var(--gr),var(--gd))}
+.psc.or{background:linear-gradient(135deg,var(--yd),#D97706)}
+.psn{font-family:var(--fh);font-size:2rem;font-weight:900;color:#fff;display:block;line-height:1}
+.psl{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:rgba(255,255,255,.8);margin-top:3px}
+
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.tc{
+  background:linear-gradient(145deg,#F7FAFF,#EDF4FF);
+  border-radius:22px;padding:24px;position:relative;
+  box-shadow:0 2px 16px rgba(25,102,210,.07);
+  border:1px solid rgba(25,102,210,.07);transition:.3s
+}
+.tc:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(25,102,210,.13)}
+.tqm{position:absolute;top:16px;right:18px;font-size:2.8rem;color:var(--bl);opacity:.18;font-family:serif;line-height:1}
+.tstars{color:#F59E0B;font-size:.9rem;margin-bottom:10px;letter-spacing:1.5px}
+.tbody{font-size:.9rem;line-height:1.7;color:var(--mid);font-weight:600;margin-bottom:16px}
+.tauth{display:flex;align-items:center;gap:10px}
+.tav{width:42px;height:42px;border-radius:50%;font-size:1.4rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ta1{background:linear-gradient(135deg,#FFD600,#F59E0B)}
+.ta2{background:linear-gradient(135deg,#F0509A,#BE185D)}
+.ta3{background:linear-gradient(135deg,#22C55E,#16A34A)}
+.ta4{background:linear-gradient(135deg,#5BA3F5,#1966D2)}
+.ta5{background:linear-gradient(135deg,#F87171,#B91C1C)}
+.ta6{background:linear-gradient(135deg,#A78BFA,#7C3AED)}
+.ta7{background:linear(135deg,#F97316,#EA580C)}
+.ta8{background:linear-gradient(135deg,#2DD4BF,#0F766E)}
+.tnm{font-weight:800;font-size:.85rem;color:var(--dk)}
+.trl{font-size:.72rem;color:var(--lt)}
+.tvrf{display:inline-flex;align-items:center;gap:3px;background:#DCFCE7;border:1px solid #BBF7D0;color:var(--gd);border-radius:99px;padding:2px 8px;font-size:.64rem;font-weight:800;margin-top:4px}
+
+/* ===== DEMO ===== */
+.demo-sec{background:linear-gradient(155deg,#0A3D8F,#1966D2,#4B9FE8)}
+.mock-row{display:flex;gap:22px;justify-content:center;align-items:flex-end;flex-wrap:wrap;margin-top:48px}
+.mock{
+  background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);border-radius:22px;padding:18px;
+  text-align:center;transition:.3s
+}
+.mock:hover{transform:translateY(-8px) scale(1.02);background:rgba(255,255,255,.18)}
+.mscreen{
+  border-radius:12px;margin-bottom:9px;
+  background:linear-gradient(145deg,#0F172A,#1E293B);
+  display:flex;align-items:center;justify-content:center;font-size:2.5rem
+}
+.ms-ph{width:124px;height:220px}
+.ms-tb{width:200px;height:155px}
+.ms-lp{width:280px;height:178px}
+.mlbl{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.75)}
+
+/* ===== OFFER ===== */
+.offer-sec{background:var(--bg)}
+.ocard{
+  background:#fff;border-radius:28px;padding:44px;
+  box-shadow:0 16px 56px rgba(25,102,210,.14);
+  max-width:720px;margin:44px auto 0;text-align:center;
+  position:relative;overflow:hidden
+}
+.ocard::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:5px;
+  background:linear-gradient(90deg,var(--b),var(--pk),var(--y),var(--gr),var(--b));
+  background-size:200% 100%;animation:shimmer 3.5s linear infinite
+}
+.obadge{display:inline-block;background:linear-gradient(135deg,var(--r),#B91C1C);color:#fff;border-radius:99px;padding:6px 18px;font-weight:800;font-size:.78rem;margin-bottom:16px;animation:pulse 2.2s infinite}
+.otitle{font-size:1.75rem;font-weight:900;margin-bottom:5px}
+.osub{color:var(--lt);font-size:.88rem;margin-bottom:24px;font-weight:600}
+
+/* urgency pills */
+.upills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.up{font-size:.71rem;font-weight:800;padding:5px 12px;border-radius:99px;display:flex;align-items:center;gap:4px}
+.up-r{background:#FEE2E2;color:#991B1B;border:1px solid #FECACA}
+.up-o{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A}
+.up-b{background:#DBEAFE;color:#1E40AF;border:1px solid #BFDBFE}
+
+.ofeats{text-align:left;margin-bottom:24px}
+.ofi{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #F1F5F9;font-size:.9rem;font-weight:700;color:var(--dk)}
+.ock{color:var(--gr);font-size:1.1rem}
+
+/* === BIG PRICE BLOCK === */
+.price-blk{
+  background:linear-gradient(145deg,#F0FFF4,#DCFCE7);
+  border:2px solid rgba(34,197,94,.22);border-radius:22px;
+  padding:26px 26px 20px;margin-bottom:22px;position:relative;overflow:hidden
+}
+.price-blk::before{
+  content:'🔥 PROMOÇÃO ENCERRANDO HOJE — ÚLTIMAS VAGAS';
+  position:absolute;top:0;left:0;right:0;
+  background:linear-gradient(90deg,var(--r),var(--or));
+  color:#fff;font-size:.65rem;font-weight:900;text-align:center;
+  padding:5px;letter-spacing:.7px;text-transform:uppercase
+}
+.pi{margin-top:14px}
+.pfrom{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}
+.pfl{font-size:.74rem;font-weight:700;color:var(--lt)}
+.pfv{font-size:1.08rem;font-weight:800;color:#CBD5E1;text-decoration:line-through}
+.pnow-row{display:flex;align-items:baseline;justify-content:center;gap:4px;line-height:1}
+.pnow-cur{font-family:var(--fh);font-size:1.4rem;font-weight:900;color:var(--gd)}
+.pnow-val{
+  font-family:var(--fh);font-size:5.2rem;font-weight:900;line-height:1;
+  background:linear-gradient(160deg,#15803D,#22C55E,#16A34A);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 3px 10px rgba(34,197,94,.3))
+}
+.pnow-dec{font-family:var(--fh);font-size:2rem;font-weight:900;color:var(--gd);align-self:flex-start;margin-top:14px}
+.psave{display:inline-block;background:linear-gradient(135deg,var(--r),#991B1B);color:#fff;border-radius:99px;padding:5px 15px;font-size:.74rem;font-weight:800;margin-top:6px}
+.pinst{font-size:.78rem;color:var(--lt);font-weight:600;margin-top:7px}
+
+/* countdown */
+.cdwrap{margin-bottom:22px}
+.cdlbl{font-size:.73rem;color:var(--lt);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px}
+.cd{display:flex;gap:9px;justify-content:center}
+.cdbox{background:var(--dk);color:#fff;border-radius:11px;padding:11px 13px;min-width:58px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.cdn{font-family:var(--fh);font-size:1.8rem;font-weight:900;line-height:1;display:block}
+.cdl{font-size:.58rem;text-transform:uppercase;opacity:.48}
+
+.octa{
+  display:block;width:100%;
+  background:linear-gradient(135deg,#16A34A,#22C55E,#16A34A);background-size:200% 100%;
+  animation:shimmer 3s ease infinite;
+  color:#fff;font-weight:900;font-size:1.12rem;padding:19px;
+  border-radius:99px;letter-spacing:.4px;text-transform:uppercase;
+  box-shadow:0 8px 28px rgba(34,197,94,.42);transition:.25s;margin-bottom:12px
+}
+.octa:hover{transform:translateY(-3px);box-shadow:0 12px 38px rgba(34,197,94,.54)}
+.otrust{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.oti{font-size:.74rem;font-weight:700;color:var(--lt);display:flex;align-items:center;gap:4px}
+
+/* ===== GUARANTEE ===== */
+.guar-sec{background:linear-gradient(135deg,#EFF6FF,#EEF2FF)}
+.gcard{
+  background:#fff;border-radius:28px;padding:44px;
+  display:flex;gap:32px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 8px 40px rgba(25,102,210,.09);max-width:780px;margin:0 auto
+}
+.gseal{
+  width:138px;height:138px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--b),var(--b2));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;color:#fff;text-align:center;
+  box-shadow:0 8px 28px rgba(25,102,210,.4);animation:float 4.5s ease-in-out infinite
+}
+.gsdays{font-family:var(--fh);font-size:2.5rem;font-weight:900;line-height:1}
+.gstxt{font-size:.64rem;font-weight:800;text-transform:uppercase;opacity:.85}
+.gtext h3{font-size:1.38rem;font-weight:900;margin-bottom:9px}
+.gtext p{color:var(--mid);line-height:1.7;font-size:.9rem;font-weight:600}
+
+/* ===== FAQ ===== */
+.faq-sec{background:#fff}
+.flist{max-width:680px;margin:42px auto 0}
+.fi{border:1px solid #E2E8F0;border-radius:14px;margin-bottom:9px;overflow:hidden;transition:.3s}
+.fi.open{border-color:var(--b);box-shadow:0 4px 18px rgba(25,102,210,.1)}
+.fq{padding:17px 20px;font-weight:800;font-size:.9rem;display:flex;justify-content:space-between;align-items:center;gap:9px;cursor:pointer;color:var(--dk);background:#fff;transition:.2s}
+.fq:hover{background:#F8FBFF}
+.fic{font-size:1.2rem;color:var(--b);flex-shrink:0;transition:.3s}
+.fi.open .fic{transform:rotate(45deg)}
+.fa{display:none;padding:0 20px 16px;color:var(--mid);line-height:1.7;font-size:.86rem;font-weight:600}
+.fi.open .fa{display:block}
+
+/* ===== FINAL CTA ===== */
+.fcta-sec{
+  background:linear-gradient(155deg,#0F172A,#0A2560);
+  color:#fff;text-align:center;padding:90px 20px;position:relative;overflow:hidden
+}
+.fcta-sec::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:24px 24px}
+.fcta-sec h2{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:900;margin-bottom:12px;line-height:1.2;position:relative}
+.fcta-sec h2 .yw{color:var(--y)}
+.fcta-sec p{font-size:1.02rem;opacity:.78;margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;position:relative;font-weight:600}
+.fbtn{
+  display:block;max-width:480px;margin:0 auto;
+  background:linear-gradient(135deg,var(--y),var(--yd));
+  color:#1A0F00;font-weight:900;font-size:1.08rem;padding:21px 40px;
+  border-radius:99px;letter-spacing:.4px;text-transform:uppercase;
+  box-shadow:0 10px 36px rgba(255,214,0,.45);transition:.25s;position:relative
+}
+.fbtn:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 15px 48px rgba(255,214,0,.6)}
+
+/* ===== FOOTER ===== */
+footer{background:#080F1F;color:rgba(255,255,255,.38);text-align:center;padding:28px 20px;font-size:.76rem;line-height:1.7}
+.flogo{font-family:var(--fh);font-size:1.3rem;font-weight:900;color:#fff;display:block;margin-bottom:6px}
+
+/* ===== MOBILE FLOAT ===== */
+.mobfloat{
+  position:fixed;bottom:0;left:0;right:0;z-index:80;
+  background:linear-gradient(90deg,var(--y),var(--yd));
+  padding:12px 20px;text-align:center;display:none;
+  box-shadow:0 -4px 20px rgba(0,0,0,.18)
+}
+.mobfloat a{color:#1A0F00;font-weight:900;font-size:.9rem;text-decoration:none;display:block;text-transform:uppercase}
+.mobfloat small{display:block;font-size:.68rem;opacity:.65;margin-top:1px}
+
+/* ===== POPUP ===== */
+.popup{
+  position:fixed;bottom:22px;left:22px;z-index:95;
+  background:#fff;border-radius:16px;padding:12px 16px;
+  box-shadow:0 8px 28px rgba(0,0,0,.14);
+  display:flex;gap:9px;align-items:center;max-width:270px;
+  border-left:4px solid var(--gr);
+  animation:popIn .4s ease
+}
+.pav{width:38px;height:38px;border-radius:50%;font-size:1.3rem;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--y),var(--yd));flex-shrink:0}
+.ptxt{font-size:.74rem;line-height:1.4}
+.ptxt strong{color:var(--dk);font-size:.78rem;display:block}
+.ptxt span{color:var(--lt)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .mobfloat{display:block}
+  body{padding-bottom:68px}
+  .hero-inner{flex-direction:column;text-align:center}
+  .hvis{display:none}
+  .htrust{justify-content:center}
+  .sdiv{display:none}
+  .mat-inner{grid-template-columns:1fr}
+  .gcard{flex-direction:column;text-align:center}
+  .ocard{padding:28px 16px}
+  .hcta{display:block;text-align:center}
+  .hprice{justify-content:center}
+  .bonus-row{grid-template-columns:1fr}
+  .mat-books{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:480px){
+  .mat-books{grid-template-columns:repeat(4,1fr);gap:8px}
+  .bm-ic{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+
+<!-- PROMO BAR -->
+<div class="promo">
+  🔥 OFERTA RELÂMPAGO — De R$97,90 por
+  <span class="promo-pill">só R$19,90</span>
+  — <strong>80% OFF • Promoção encerrando hoje</strong>
+  <span class="promo-pill">Acesso Imediato</span>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo">
+    <span class="logo-ek">EducaKids</span>
+    <span class="logo-dot"></span>
+  </div>
+  <a href="https://pay.kiwify.com.br/rEy7669" target="_blank" rel="noopener" class="nav-btn">Quero Começar Agora →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hblob hb1"></div>
+  <div class="hblob hb2"></div>
+  <div class="hblob hb3"></div>
+  <div class="hero-inner">
+    <div class="htxt">
+      <div class="hbadge"><span class="hbadge-dot"></span> +5.000 crianças impactadas esse mês</div>
+      <h1 class="h1">Seu Filho Pode Aprender a Ler de Forma <span class="yw">Divertida!</span></h1>
+      <p class="hsub">Vídeos educativos e atividades que ajudam crianças a aprender brincando — sem pressão, sem choro, com resultados reais! 🚀</p>
+      <div class="hprice">
+        <div>
+          <div class="hp-old">De R$97,90</div>
+          <div class="hp-new">R$19,90</div>
+        </div>
+        <span class="hp-sep">|</span>
+        <div>
+          <div class="hp-badge">🔥 80% OFF</div>
+          <div style="font-size:.68rem;color:rgba(255,255,255,.6);margin-top:4px;font-weight:600">Oferta por tempo limitado</div>
+        </div>
+      </div>
+      <a href="https://pay.kiwify.com.br/rEy7669" target="_blank" rel="noopener" class="hcta">QUERO COMEÇAR AGORA <span class="harrow">→</span></a>
+      <div class="htrust">
+        <div class="hti">🔒 Compra 100% Segura</div>
+        <div class="hti">⚡ Acesso Imediato</div>
+        <div class="hti">✅ Garantia de 7 Dias</div>
+        <div class="hti">📱 Funciona no Celular</div>
+      </div>
+    </div>
+    <div class="hvis">
+      <div class="fbadge fb1">🎓 Aprovado por Pedagogas</div>
+      <div class="char-card">
+        <span class="char-em">🦁</span>
+        <div class="char-nm">Leão Leitor</div>
+        <div class="char-rl">Seu guia de aprendizado!</div>
+      </div>
+      <div class="fbadge fb2">✅ +5.000 Famílias Felizes</div>
+      <div class="fbadge fb3">⭐ 4.9/5 estrelas</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="statsbar">
+  <div class="stats-inner">
+    <div class="si"><span class="sn">+5.000</span><span class="sl">Crianças Impactadas</span></div>
+    <div class="sdiv"></div>
+    <div class="si"><span class="sn">+2.000</span><span class="sl">Famílias Satisfeitas</span></div>
+    <div class="sdiv"></div>
+    <div class="si"><span class="sn">4.9 ⭐</span><span class="sl">Nota dos Pais</span></div>
+    <div class="sdiv"></div>
+    <div class="si"><span class="sn">3–8</span><span class="sl">Anos de Idade</span></div>
+    <div class="sdiv"></div>
+    <div class="si"><span class="sn">98%</span><span class="sl">Recomendam</span></div>
+  </div>
+</div>
+
+<!-- URGENCY BAND -->
+<div class="urgband">
+  ⏰ <strong>ATENÇÃO:</strong> Esta promoção é válida somente hoje!
+  <span class="upill">🔥 Últimas vagas com desconto</span>
+  <span class="upill">⚡ Promoção encerrando hoje</span>
+  <span class="upill">🎁 80% OFF agora</span>
+</div>
+
+<!-- DOR DOS PAIS -->
+<section class="dor-sec">
+  <div class="sec">
+    <div class="ctr rev">
+      <span class="tag tag-r">Isso te soa familiar?</span>
+      <h2 class="sec-h" style="color:#F8FAFC">Você já se sentiu assim? 💔</h2>
+      <p class="sec-p" style="color:#94A3B8;margin:0 auto">Milhões de pais passam por isso todos os dias. <strong style="color:var(--y)">Você não está sozinho.</strong></p>
+    </div>
+    <div class="dor-grid">
+      <div class="dor-card rev d1">
+        <span class="dor-ic">😔</span>
+        <h3>"Meu filho não quer aprender"</h3>
+        <p>Você tenta de tudo, mas ele se recusa a sentar e estudar. Cada tentativa termina em choro e birra.</p>
+      </div>
+      <div class="dor-card rev d2">
+        <span class="dor-ic">📱</span>
+        <h3>"Passa horas no celular sem aprender"</h3>
+        <p>Muito entretenimento e pouco conteúdo educativo. As horas passam e não sobra nada de útil.</p>
+      </div>
+      <div class="dor-card rev d3">
+        <span class="dor-ic">📚</span>
+        <h3>"Dificuldade na leitura e escrita"</h3>
+        <p>Enquanto outras crianças avançam, ele ainda tropeça nas sílabas. Isso te preocupa profundamente.</p>
+      </div>
+      <div class="dor-card rev d4">
+        <span class="dor-ic">😰</span>
+        <h3>"Medo de ficar para trás"</h3>
+        <p>Você quer o melhor para ele e sente que cada dia que passa é uma oportunidade perdida de crescer.</p>
+      </div>
+    </div>
+    <div class="dor-quote rev">
+      <p>"Você sente que seu filho perde horas no celular <em>sem aprender nada?</em>"</p>
+      <p><span>Cada dia que passa é uma chance perdida de desenvolvimento. Mas tudo isso pode mudar — agora. ⬇️</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="sol-sec">
+  <div class="sec">
+    <div class="ctr rev">
+      <span class="tag tag-b">A Solução</span>
+      <h2 class="sec-h">Conheça o <span style="color:var(--b)">Educa Kids</span> 🎉</h2>
+      <p class="sec-p ctr" style="margin:0 auto">O método que transforma o celular do seu filho em uma máquina de aprendizado divertida, eficaz e segura.</p>
+    </div>
+    <div class="sol-grid">
+      <div class="sol-card rev d1"><span class="sol-ic">🔤</span><h3>Alfabetização Completa</h3><p>Do zero à leitura fluente com animações que encantam.</p></div>
+      <div class="sol-card rev d2"><span class="sol-ic">📖</span><h3>Leitura Divertida</h3><p>Histórias animadas que fazem as crianças amarem os livros.</p></div>
+      <div class="sol-card rev d3"><span class="sol-ic">✏️</span><h3>Coordenação Motora</h3><p>Atividades que desenvolvem habilidades motoras essenciais.</p></div>
+      <div class="sol-card rev d1"><span class="sol-ic">🎮</span><h3>Atividades Educativas</h3><p>Jogos que fixam o aprendizado de forma natural e prazerosa.</p></div>
+      <div class="sol-card rev d2"><span class="sol-ic">⚡</span><h3>Aprendizado Rápido</h3><p>Resultados visíveis em poucas semanas de uso.</p></div>
+      <div class="sol-card rev d3"><span class="sol-ic">🛡️</span><h3>100% Seguro</h3><p>Sem anúncios, sem distrações, criado para crianças.</p></div>
+    </div>
+    <div class="ctr" style="margin-top:32px">
+      <a href="https://pay.kiwify.com.br/rEy7669" target="_blank" rel="noopener" class="hcta rev" style="background:linear-gradient(135deg,var(--b),var(--b2));box-shadow:0 8px 28px rgba(25,102,210,.38)">QUERO GARANTIR O ACESSO <span class="harrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- MATERIALS + BÔNUS -->
+<section class="mat-sec">
+  <div class="sec">
+    <div class="ctr rev">
+      <span class="tag" style="background:rgba(255,255,255,.18);color:#fff">O que você recebe</span>
+      <h2 class="sec-h" style="color:#fff">Tudo que acompanha o <span style="color:var(--y)">Educa Kids</span> 🎁</h2>
+      <p class="sec-p" style="color:rgba(255,255,255,.72);margin:0 auto">Material completo, pensado por especialistas, para guiar o aprendizado do seu filho do início ao fim.</p>
+    </div>
+    <div class="mat-inner">
+      <!-- BOOK MOCKUPS -->
+      <div class="rev">
+        <div class="mat-books">
+          <div class="book-mock"><span class="bm-ic">📚</span><div class="bm-txt">Caderno 1</div></div>
+          <div class="book-mock"><span class="bm-ic">📝</span><div class="bm-txt">Caderno 2</div></div>
+          <div class="book-mock"><span class="bm-ic">✏️</span><div class="bm-txt">Caderno 3</div></div>
+          <div class="book-mock"><span class="bm-ic">🔤</span><div class="bm-txt">Caderno 4</div></div>
+          <div class="book-mock"><span class="bm-ic">📖</span><div class="bm-txt">Caderno 5</div></div>
+          <div class="book-mock"><span class="bm-ic">🎨</span><div class="bm-txt">Caderno 6</div></div>
+          <div class="book-mock"><span class="bm-ic">🧩</span><div class="bm-txt">Caderno 7</div></div>
+          <div class="book-mock"><span class="bm-ic">⭐</span><div class="bm-txt">Caderno 8</div></div>
+        </div>
+        <div style="margin-top:16px;background:rgba(255,255,255,.1);border-radius:14px;padding:16px;text-align:center">
+          <div style="font-family:var(--fh);font-size:1.1rem;font-weight:900;color:var(--y)">📚 8 Cadernos de Atividades Educativas</div>
+          <div style="font-size:.78rem;color:rgba(255,255,255,.65);margin-top:5px;font-weight:600">Impressos ou digitais — acesso imediato</div>
+        </div>
+      </div>
+
+      <!-- INFO + BONUS -->
+      <div class="mat-info rev d2">
+        <h3>📚 8 Cadernos de Atividades Educativas</h3>
+        <ul class="mat-list">
+          <li>Exercícios de leitura progressivos</li>
+          <li>Formação e separação de sílabas</li>
+          <li>Coordenação motora fina</li>
+          <li>Desenvolvimento infantil completo</li>
+          <li>Atividades divertidas e interativas</li>
+          <li>Exercícios educativos com progressão</li>
+        </ul>
+
+        <div style="font-family:var(--fh);font-size:1.1rem;font-weight:900;color:var(--y);margin-bottom:12px">🎁 +2 BÔNUS EXCLUSIVOS</div>
+        <div class="bonus-row">
+          <div class="bonus-card">
+            <div class="bc-num">BÔNUS 1</div>
+            <div class="bc-title">Separe as Sílabas</div>
+            <div class="bc-sub">Material premium para separação silábica de forma lúdica</div>
+          </div>
+          <div class="bonus-card">
+            <div class="bc-num">BÔNUS 2</div>
+            <div class="bc-title">Jogo das Fichas Silábicas</div>
+            <div class="bc-sub">Jogo educativo para memorização e aprendizado divertido</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="ben-sec">
+  <div class="sec">
+    <div class="ctr rev">
+      <span class="tag tag-y">Benefícios</span>
+      <h2 class="sec-h">O que seu filho vai <span style="color:var(--pk)">ganhar</span> 💫</h2>
+      <p class="sec-p" style="margin:0 auto">Resultados que os pais percebem desde as primeiras semanas de uso.</p>
+    </div>
+    <div class="ben-grid" style="margin-top:40px">
+      <div class="ben-card rev d1"><div class="ben-ic bib">📚</div><div class="bt"><h3>Melhora na Leitura</h3><p>Reconhece palavras e lê frases inteiras com confiança e entusiasmo crescentes.</p></div></div>
+      <div class="ben-card rev d2"><div class="ben-ic biy">🧠</div><div class="bt"><h3>Mais Foco e Concentração</h3><p>Animações envolventes treinam a atenção de forma natural, sem forçar.</p></div></div>
+      <div class="ben-card rev d3"><div class="ben-ic bip">😄</div><div class="bt"><h3>Aprendizado Divertido</h3><p>Chega de choro na hora de estudar! A criança vai pedir para assistir mais.</p></div></div>
+      <div class="ben-card rev d1"><div class="ben-ic big">⏱️</div><div class="bt"><h3>Menos Distração</h3><p>Transforma o tempo de tela em investimento real no futuro do seu filho.</p></div></div>
+      <div class="ben-card rev d2"><div class="ben-ic biu">🌟</div><div class="bt"><h3>Desenvolvimento Cognitivo</h3><p>Estimula memória, raciocínio lógico e criatividade de forma integrada.</p></div></div>
+      <div class="ben-card rev d3"><div class="ben-ic bio">🏫</div><div class="bt"><h3>Mais Interesse pelos Estudos</h3><p>Crianças que usam o Educa Kids chegam muito mais preparadas à escola.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section class="proof-sec">
+  <div class="sec">
+    <div class="ctr rev">
+      <span class="tag tag-g">Depoimentos Reais</span>
+      <h2 class="sec-h">Pais que já <span style="color:var(--gd)">transformaram</span> o aprendizado ✨</h2>
+      <p class="sec-p" style="margin:0 auto">Resultados reais, histórias verdadeiras — mais de 5.000 famílias já viram a diferença!</p>
+    </div>
+    <div class="pstats rev">
+      <div class="psc bl"><span class="psn">+5.000</span><span class="psl">Crianças Impactadas</span></div>
+      <div class="psc pk"><span class="psn">+2.000</span><span class="psl">Famílias Satisfeitas</span></div>
+      <div class="psc gr"><span class="psn">4.9 ⭐</span><span class="psl">Nota Média</span></div>
+      <div class="psc or"><span class="psn">98%</span><span class="psl">Recomendam</span></div>
+    </div>
+    <div class="tgrid">
+      <div class="tc rev d1">
+        <div class="tqm">"</div>
+        <div class="tstars">★★★★★</div>
+        <p class="tbody">Minha filha tinha muita dificuldade para juntar as sílabas. Depois do Educa Kids ela começou a reconhecer palavras muito mais rápido. Hoje ela até pede para assistir os vídeos antes de dormir!</p>
+        <div class="tauth"><div class="tav ta1">👩</div><div><div class="tnm">Mariana S.</div><div class="trl">Mãe da Sofia, 6 anos — São Paulo</div><div class="tvrf">✔ Compra Verificada</div></div></div>
+      </div>
+      <div class="tc rev d2">
+        <div class="tqm">"</div>
+        <div class="tstars">★★★★★</div>
+        <p class="tbody">Meu filho não gostava de estudar e vivia só no YouTube sem aprender nada. Depois do Educa Kids ele aprende brincando e ainda me ensina as letras! Foi a melhor decisão que fizemos.</p>
+        <div class="tauth"><div class="tav ta2">👩</div><div><div class="tnm">Juliana R.</div><div class="trl">Mãe do Enzo, 5 anos — Rio de Janeiro</div><div class="tvrf">✔ Compra Verificada</div></div></div>
+      </div>
+      <div class="tc rev d3">
+        <div class="tqm">"</div>
+        <div class="tstars">★★★★★</div>
+        <p class="tbody">Em poucas semanas percebi melhora na leitura e principalmente na confiança da minha filha. Ela chegou na escola e a professora ficou impressionada com o quanto evoluiu!</p>
+        <div class="tauth"><div class="tav ta3">👩</div><div><div class="tnm">Carla M.</div><div class="trl">Mãe da Isabela, 6 anos — BH</div><div class="tvrf">✔ Compra Verificada</div></div></div>
+      </div>
+      <div class="tc rev d1">
+        <div class="tqm">"</div>
+        <div class="tstars">★★★★★</div>
+        <p class="tbody">Produto muito bem feito. Os vídeos prendem a atenção da criança do começo ao fim. Minha filha ri, aprende e fica pedindo mais. Nunca vi ela tão animada para estudar!</p>
+        <div class="tauth"><div class="tav ta4">👩</div><div><div class="tnm">Fernanda A.</div><div class="trl">Mãe da Laura, 5 anos — Curitiba</div><div class="tvrf">✔ Compra Verificada</div></div></div>
+      </div>
+      <div class="tc rev d2">
+        <div class="tqm">"</div>
+        <div class="tstars">★★★★★</div>
+        <p class="tbody">Meu filho começou a trocar menos letras e ficou muito mais interessado nas atividades da escola. A professora comentou a evolução dele. Recomendo de olhos fechados!</p>
+        <div class="tauth"><div class="tav ta5">👩</div><div><div class="tnm">Patrícia L.</div><div class="trl">Mãe do Miguel, 7 anos — Fortaleza</div><div class="tvrf">✔ Compra Verificada</div></div></div>
+      </div>
+      <div class="tc rev d3">
+        <div class="tqm">"</div>
+        <div class="tstars">★★★★★</div>
+        <p class="tbody">Como pedagoga, posso dizer: o método é excelente! Minha filha aprendeu sem pressão, no ritmo dela. Em 3 semanas já lia palavras simples. Indico para todas as mães!</p>
+        <div class="tauth"><div class="tav ta6">👩</div><div><div class="tnm">Professora Camila L.</div><div class="trl">Pedagoga e Mãe — Salvador</div><div class="tvrf">✔ Compra Verificada</div></div></div>
+      </div>
+      <div class="tc rev d1">
+        <div class="tqm">"</div>
+        <div class="tstars">★★★★★</div>
+        <p class="tbody">Meu filho de 4 anos já conhece todas as letras e reconhece palavras sozinho! Ele fica contando para a avó tudo que aprendeu. A expressão de orgulho dele não tem preço!</p>
+        <div class="tauth"><div class="tav ta7">👩</div><div><div class="tnm">Renata F.</div><div class="trl">Mãe do Davi, 4 anos — Brasília</div><div class="tvrf">✔ Compra Verificada</div></div></div>
+      </div>
+      <div class="tc rev d2">
+        <div class="tqm">"</div>
+        <div class="tstars">★★★★★</div>
+        <p class="tbody">Valia cada centavo e muito mais! Meu filho parou de chorar quando falava em estudar. Agora ele mesmo lembra de assistir as aulas. Eu que tenho que pedir para parar!</p>
+        <div class="tauth"><div class="tav ta8">👩</div><div><div class="tnm">Ana Carolina S.</div><div class="trl">Mãe do Gabriel, 6 anos — Porto Alegre</div><div class="tvrf">✔ Compra Verificada</div></div></div>
+      </div>
+    </div>
+    <div class="ctr" style="margin-top:32px">
+      <a href="https://pay.kiwify.com.br/rEy7669" target="_blank" rel="noopener" class="hcta rev" style="background:linear-gradient(135deg,var(--pk),#BE185D);box-shadow:0 8px 28px rgba(240,80,154,.38)">EU TAMBÉM QUERO ISSO PARA MEU FILHO <span class="harrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO / MOCKUPS -->
+<section class="demo-sec">
+  <div class="sec">
+    <div class="ctr rev">
+      <span class="tag" style="background:rgba(255,255,255,.18);color:#fff">Funciona em Qualquer Dispositivo</span>
+      <h2 class="sec-h" style="color:#fff">Aprenda em qualquer lugar 📱</h2>
+      <p class="sec-p" style="color:rgba(255,255,255,.75);margin:0 auto">Celular, tablet ou notebook — o Educa Kids está sempre disponível.</p>
+    </div>
+    <div class="mock-row">
+      <div class="mock rev d1"><div class="mscreen ms-ph">📺</div><div class="mlbl">📱 Celular</div></div>
+      <div class="mock rev d2"><div class="mscreen ms-tb">🎬</div><div class="mlbl">📱 Tablet</div></div>
+      <div class="mock rev d3"><div class="mscreen ms-lp">💻</div><div class="mlbl">💻 Notebook</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer-sec">
+  <div class="sec">
+    <div class="ctr rev">
+      <span class="tag tag-y">Oferta Especial</span>
+      <h2 class="sec-h">Invista no futuro do seu filho <span style="color:var(--b)">hoje</span> 🎁</h2>
+    </div>
+    <div class="ocard rev">
+      <div class="obadge">🔥 ÚLTIMAS VAGAS COM DESCONTO</div>
+      <h3 class="otitle">Plano Completo Educa Kids</h3>
+      <p class="osub">Tudo que seu filho precisa para aprender a ler de forma divertida</p>
+      <div class="upills">
+        <div class="up up-r">🔥 Oferta por tempo limitado</div>
+        <div class="up up-o">⚡ Últimas vagas com desconto</div>
+        <div class="up up-b">📅 Promoção encerrando hoje</div>
+      </div>
+      <div class="ofeats">
+        <div class="ofi"><span class="ock">✅</span> Acesso imediato após a compra</div>
+        <div class="ofi"><span class="ock">✅</span> 8 Cadernos de atividades educativas</div>
+        <div class="ofi"><span class="ock">✅</span> Bônus 1 — Separe as Sílabas</div>
+        <div class="ofi"><span class="ock">✅</span> Bônus 2 — Jogo das Fichas Silábicas</div>
+        <div class="ofi"><span class="ock">✅</span> Atualizações gratuitas para sempre</div>
+        <div class="ofi"><span class="ock">✅</span> Suporte dedicado aos pais</div>
+        <div class="ofi"><span class="ock">✅</span> Funciona em celular, tablet e notebook</div>
+        <div class="ofi"><span class="ock">✅</span> Garantia incondicional de 7 dias</div>
+      </div>
+
+      <!-- BIG PRICE -->
+      <div class="price-blk">
+        <div class="pi">
+          <div class="pfrom">
+            <span class="pfl">De:</span>
+            <span class="pfv">R$ 97,90</span>
+            <span style="color:#CBD5E1;font-size:1rem">→</span>
+            <span class="pfl" style="color:var(--gd);font-weight:800">Por apenas:</span>
+          </div>
+          <div class="pnow-row">
+            <span class="pnow-cur">R$</span>
+            <span class="pnow-val">19</span>
+            <span class="pnow-dec">,90</span>
+          </div>
+          <div><span class="psave">🎉 Você economiza R$78,00 — 80% OFF!</span></div>
+          <div class="pinst">ou 12x de R$ 1,99 • Sem juros • Acesso imediato</div>
+        </div>
+      </div>
+
+      <!-- COUNTDOWN -->
+      <div class="cdwrap">
+        <div class="cdlbl">⏰ Esta oferta expira em:</div>
+        <div class="cd">
+          <div class="cdbox"><span class="cdn" id="cdH">23</span><span class="cdl">horas</span></div>
+          <div class="cdbox"><span class="cdn" id="cdM">59</span><span class="cdl">min</span></div>
+          <div class="cdbox"><span class="cdn" id="cdS">59</span><span class="cdl">seg</span></div>
+        </div>
+      </div>
+
+      <a href="https://pay.kiwify.com.br/rEy7669" target="_blank" rel="noopener" class="octa">⚡ QUERO COMEÇAR AGORA POR R$19,90 →</a>
+      <div class="otrust">
+        <div class="oti">🔒 Pagamento Seguro</div>
+        <div class="oti">⚡ Acesso Imediato</div>
+        <div class="oti">✅ Garantia 7 Dias</div>
+        <div class="oti">📱 Todos os Dispositivos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guar-sec">
+  <div class="sec">
+    <div class="gcard rev">
+      <div class="gseal"><span class="gsdays">7</span><span class="gstxt">Dias de<br>Garantia</span></div>
+      <div class="gtext">
+        <h3>Compre sem nenhum risco 🛡️</h3>
+        <p>Damos a você <strong>7 dias de garantia total e incondicional</strong>. Se por qualquer motivo você não ficar satisfeito, basta nos enviar uma mensagem e devolvemos <strong>100% do seu dinheiro</strong> — sem perguntas, sem burocracia.</p>
+        <p style="margin-top:12px">Você não tem absolutamente <strong>nada a perder</strong> — e seu filho tem um futuro brilhante a ganhar. 💛</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-sec">
+  <div class="sec">
+    <div class="ctr rev">
+      <span class="tag tag-b">Perguntas Frequentes</span>
+      <h2 class="sec-h">Tire suas <span style="color:var(--b)">dúvidas</span> 💬</h2>
+    </div>
+    <div class="flist rev">
+      <div class="fi"><div class="fq">Para qual idade o Educa Kids funciona? <span class="fic">+</span></div><div class="fa">O Educa Kids foi desenvolvido especialmente para crianças de 3 a 8 anos. O conteúdo é progressivo — começa pelo reconhecimento das letras até a leitura de histórias completas.</div></div>
+      <div class="fi"><div class="fq">Meu filho precisa saber ler para usar? <span class="fic">+</span></div><div class="fa">Não! O Educa Kids foi criado exatamente para ensinar desde o zero. A criança começa aprendendo as primeiras letras e vai evoluindo naturalmente, no próprio ritmo.</div></div>
+      <div class="fi"><div class="fq">Funciona no celular e tablet? <span class="fic">+</span></div><div class="fa">Sim! Funciona em qualquer dispositivo com internet: celular Android e iPhone, tablet e computador. Você pode acessar de qualquer lugar, a qualquer hora.</div></div>
+      <div class="fi"><div class="fq">Como recebo acesso após a compra? <span class="fic">+</span></div><div class="fa">Assim que sua compra for confirmada, você recebe um e-mail com os dados de acesso em poucos minutos. O processo é 100% automático — você já pode começar no mesmo momento!</div></div>
+      <div class="fi"><div class="fq">Tem garantia se eu não gostar? <span class="fic">+</span></div><div class="fa">Com certeza! Oferecemos garantia incondicional de 7 dias. Se por qualquer motivo você não ficar satisfeito, devolvemos 100% do seu investimento sem nenhuma pergunta.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="fcta-sec">
+  <div class="sec rev">
+    <h2>Transforme o aprendizado do seu filho em algo <span class="yw">divertido e inesquecível.</span></h2>
+    <p>Cada dia que passa é uma oportunidade de dar ao seu filho a base educacional que ele merece. Por apenas <strong style="color:var(--y)">R$19,90</strong>, você muda o futuro dele para sempre.</p>
+    <a href="https://pay.kiwify.com.br/rEy7669" target="_blank" rel="noopener" class="fbtn">🎁 QUERO DAR ESSE PRESENTE PARA MEU FILHO</a>
+    <div class="otrust" style="margin-top:20px;justify-content:center">
+      <div class="oti" style="color:rgba(255,255,255,.45)">🔒 Pagamento Seguro</div>
+      <div class="oti" style="color:rgba(255,255,255,.45)">⚡ Acesso Imediato</div>
+      <div class="oti" style="color:rgba(255,255,255,.45)">✅ Garantia 7 Dias</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="flogo">EducaKids 🎓</span>
+  <p>© 2025 Educa Kids. Todos os direitos reservados.</p>
+  <p style="margin-top:5px">Produto digital distribuído pela plataforma Kiwify.</p>
+</footer>
+
+<!-- MOBILE FLOAT -->
+<div class="mobfloat">
+  <a href="https://pay.kiwify.com.br/rEy7669" target="_blank" rel="noopener">
+    ⚡ COMEÇAR AGORA — SÓ R$19,90
+    <small>De R$97,90 — 80% OFF por tempo limitado</small>
+  </a>
+</div>
+
+<!-- SOCIAL PROOF POPUP -->
+<div class="popup" id="popup">
+  <div class="pav">👩</div>
+  <div class="ptxt">
+    <strong id="pname">Mariana de Campinas</strong>
+    <span id="pmsg">acabou de adquirir o Educa Kids! 🎉</span>
+  </div>
+</div>
+
+<script>
+/* ---- COUNTDOWN ---- */
+(function(){
+  var key='ek_e',end;
+  try{end=+localStorage.getItem(key)||0}catch(e){end=0}
+  if(!end||end<Date.now()){end=Date.now()+(23*3600+59*60+59)*1e3;try{localStorage.setItem(key,end)}catch(e){}}
+  function t(){
+    var d=Math.max(0,end-Date.now());
+    document.getElementById('cdH').textContent=('0'+Math.floor(d/36e5)).slice(-2);
+    document.getElementById('cdM').textContent=('0'+Math.floor(d%36e5/6e4)).slice(-2);
+    document.getElementById('cdS').textContent=('0'+Math.floor(d%6e4/1e3)).slice(-2);
+    if(d>0)setTimeout(t,1e3);
+  }
+  t();
+})();
+
+/* ---- SCROLL REVEAL ---- */
+(function(){
+  var els=document.querySelectorAll('.rev');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+  },{threshold:.1});
+  els.forEach(function(el){io.observe(el)});
+})();
+
+/* ---- FAQ ---- */
+document.querySelectorAll('.fq').forEach(function(q){
+  q.addEventListener('click',function(){
+    var it=q.parentElement,op=it.classList.contains('open');
+    document.querySelectorAll('.fi').forEach(function(i){i.classList.remove('open')});
+    if(!op)it.classList.add('open');
+  });
+});
+
+/* ---- SOCIAL POPUP ---- */
+var proofs=[
+  {n:'Mariana — Campinas',m:'acabou de adquirir o Educa Kids! 🎉'},
+  {n:'Sabrina — Salvador',m:'começou as aulas agora! ⚡'},
+  {n:'Patricia — Rio de Janeiro',m:'viu resultado em 1 semana! 🚀'},
+  {n:'Juliana — São Paulo',m:'garantiu o acesso com 80% off! 🎁'},
+  {n:'Fernanda — Curitiba',m:'disse: "melhor coisa que fiz!" 💛'},
+  {n:'Renata — Brasília',m:'comprou para 2 filhos! 👨‍👧‍👦'},
+];
+var pi=0;
+function showPop(){
+  var p=document.getElementById('popup');if(!p)return;
+  pi=(pi+1)%proofs.length;
+  document.getElementById('pname').textContent=proofs[pi].n;
+  document.getElementById('pmsg').textContent=proofs[pi].m;
+  p.style.display='flex';
+  p.style.animation='none';p.offsetHeight;p.style.animation='popIn .4s ease';
+  setTimeout(function(){p.style.display='none'},4200);
+}
+setTimeout(function(){document.getElementById('popup').style.display='none'},4500);
+setInterval(showPop,11e3);
+</script>
+</body>
+</html>
